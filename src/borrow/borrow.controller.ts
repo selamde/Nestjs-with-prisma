@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
 import { BorrowDto } from './dto/borrow.dto';
 import { BorrowService } from './borrow.service';
 
@@ -15,21 +15,24 @@ export class BorrowController {
       return this.borrowService.getBorrowedBooks()
     }
 
-    @Get(':id/return')
+    @Get('/returned')
     getReturnedBooks(){
         return this.borrowService.getReturnedBooks()
     }
 
     @Get('/user/:userId')
-    getBorrowedBooksByUserId(@Param('id') id:number){
-        return "getting borrowed books by user"
+    getBorrowedBooksByUserId(@Param('userId', ParseIntPipe) userId:number){
+        return this.borrowService.getBorrowedBooksByUserId(userId)
     }
 
     @Get('/book/:bookId')
-    getBorrowedBookById(@Param('id') id:string){
-        return "getting borrowed books by book id"
-
+    getBorrowedBookById(@Param('bookId', ParseIntPipe) bookId:number){
+        return this.borrowService.getBorrowedBookById(bookId)
     }
+      @Put(':id')
+        updateRturnDate(@Param('id', ParseIntPipe) id: number){
+            return this.borrowService.updateReurndateOfBrrowedBook(id)
+        }
 
 
 }

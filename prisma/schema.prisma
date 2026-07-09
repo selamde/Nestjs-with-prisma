@@ -28,8 +28,8 @@ model Book {
 
 model Borrow {
   id         Int      @id @default(autoincrement())
-  borrowDate DateTime
-  returnDate DateTime
+  borrowDate DateTime @default(now())
+  returnDate DateTime @default(now())
   returned   Boolean
   userId     Int
   bookId     Int

@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Borrow" ALTER COLUMN "returnDate" SET DEFAULT CURRENT_TIMESTAMP;
